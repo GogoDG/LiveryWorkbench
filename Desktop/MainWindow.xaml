@@ -1,0 +1,34 @@
+<Window x:Class="LiveryWorkbench.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Livery Workbench" Width="1000" Height="700" MinWidth="820" MinHeight="620" Background="#EDF2F5" FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen">
+ <DockPanel>
+  <Border DockPanel.Dock="Top" Background="#183447" Padding="24,18"><StackPanel><TextBlock Text="Livery Workbench" FontSize="25" Foreground="White" FontWeight="SemiBold"/><TextBlock Text="PNG or DDS → vehicle livery YFT" Foreground="#C5D8E0" Margin="0,4,0,0"/></StackPanel></Border>
+  <Border DockPanel.Dock="Bottom" Background="#DFE9EE" Padding="16,10"><StackPanel><TextBlock x:Name="Status" Text="Choose or register a vehicle template." TextWrapping="Wrap" Foreground="#183447"/><ProgressBar x:Name="Progress" Height="4" IsIndeterminate="True" Visibility="Collapsed" Margin="0,6,0,0"/></StackPanel></Border>
+  <Grid x:Name="WorkArea" Margin="18">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="430"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Background="White" BorderBrush="#CAD6DC" BorderThickness="1" Padding="18" CornerRadius="5">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+     <TextBlock Text="Vehicle template" FontSize="17" FontWeight="SemiBold"/>
+     <ComboBox x:Name="Templates" Margin="0,10,0,8" DisplayMemberPath="Label" SelectionChanged="TemplateChanged"/>
+     <WrapPanel><Button Content="Register YFT…" Click="RegisterClick" Style="{StaticResource Primary}"/><Button Content="Open once…" Click="OpenTemplateClick"/><Button Content="Remove" Click="RemoveClick"/></WrapPanel>
+     <TextBlock x:Name="TemplateDetails" Text="No template selected" TextWrapping="Wrap" Margin="0,10,0,14" Foreground="#516674"/>
+     <Separator Margin="0,0,0,16"/>
+     <TextBlock Text="Replacement texture" FontSize="17" FontWeight="SemiBold"/>
+     <WrapPanel Margin="0,10,0,0"><Button Content="Choose PNG / DDS…" Click="ChooseImageClick" Style="{StaticResource Primary}"/><Button Content="Export original DDS…" Click="ExportClick"/></WrapPanel>
+     <TextBlock x:Name="ImageDetails" Text="No image selected" TextWrapping="Wrap" Foreground="#516674" Margin="0,8,0,8"/>
+     <CheckBox x:Name="AllowResize" Content="Resize PNG to template dimensions" IsChecked="False" Margin="0,3,0,12"/>
+     <Separator Margin="0,0,0,16"/>
+     <TextBlock Text="Output" FontSize="17" FontWeight="SemiBold"/>
+     <TextBlock Text="File name" Margin="0,10,0,4"/>
+     <TextBox x:Name="OutputName" Text="new_livery.yft"/>
+     <CheckBox x:Name="SyncName" Content="Match embedded texture name to output YFT" IsChecked="True" Margin="0,10,0,0"/>
+     <CheckBox x:Name="SaveDds" Content="Also export the converted DDS" Margin="0,12,0,12"/>
+     <Button Content="Create YFT…" Style="{StaticResource Primary}" Click="CreateClick" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
+    </StackPanel></ScrollViewer>
+   </Border>
+   <Border Grid.Column="2" Background="White" BorderBrush="#CAD6DC" BorderThickness="1" CornerRadius="5" Padding="16">
+    <DockPanel><TextBlock DockPanel.Dock="Top" Text="Replacement preview" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,12"/>
+     <Border Background="#253540" CornerRadius="3" Padding="8"><Grid><TextBlock x:Name="PreviewNote" Text="Choose a PNG to see its preview." TextWrapping="Wrap" Foreground="#D7E2EA" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10"/><Image x:Name="Preview" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></Grid></Border>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </DockPanel>
+</Window>
