@@ -8,7 +8,7 @@ On a Windows x64 computer, install the .NET 8 SDK (or a compatible newer SDK wit
 
 ## Generate a livery
 
-1. Register YFT: select an existing livery .yft for the vehicle and give the template a label (for example gbascanelli). A copy is stored in %LOCALAPPDATA%\LiveryWorkbench\Templates. You only need to register each template once. Use Open once if you don't want to store it.
+1. Register YFT: select an existing livery .yft for the vehicle and give the template a label (for example sultan). A copy is stored in %LOCALAPPDATA%\LiveryWorkbench\Templates. You only need to register each template once. Use "Open once" if you don't want to store it.
 2. Select the vehicle template from the dropdown.
 3. Choose PNG (or matching DDS). For fidelity, use a PNG matching the displayed texture size. The optional resize checkbox explicitly allows rescaling mismatched PNGs; this doesn't change the UV mapping.
 4. Type the output name (for instance sultan_liv_8.yft), choose where to save, and click Create YFT.
